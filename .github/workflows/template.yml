@@ -1,0 +1,67 @@
+name: Initial commit workflow
+
+on:
+  push:
+    branches:
+      - '**' 
+  issues:
+    types: [opened]
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  GH_TOKEN: ${{ github.token }}
+  ISSUE_LABEL: template
+  ISSUE_REPO: ttc-cases/py-devx-intro
+
+permissions:
+  actions:  write   
+  contents: write   
+  issues:   write   
+
+concurrency:
+  group: "cpissues"
+  cancel-in-progress: false
+
+jobs:
+  cpissues:
+    permissions: write-all
+    name: "Copy issues from template"
+    runs-on: ubuntu-latest
+    steps:       
+      - name: "Checkout"
+        uses: actions/checkout@v4
+          
+      - name: "Copying issues over from template repo (with retry)"
+        shell: bash
+        run: |
+          set -euo pipefail
+      
+          gh extension install thetechcollective/gh-cpissues
+      
+          max_attempts=6
+          attempt=1
+          until gh cpissues "$ISSUE_REPO" --label "$ISSUE_LABEL"; do
+            exit_code=$?
+            if [[ $attempt -ge $max_attempts ]]; then
+              echo "::error::gh cpissues failed after $attempt attempts (last exit code: $exit_code)"
+              exit $exit_code
+            fi
+      
+            sleep_seconds=$((attempt * 10))
+            echo "::warning::gh cpissues failed (attempt $attempt/$max_attempts, exit $exit_code). Sleeping ${sleep_seconds}s then retrying..."
+            sleep "$sleep_seconds"
+            attempt=$((attempt + 1))
+          done
+      
+          echo "::notice title=Copied issues with label '$ISSUE_LABEL'::From the public source repository '$ISSUE_REPO'" 
+        
+      - name: "Only run once"
+        run: |
+          if $(gh workflow disable "${{ github.workflow }}" ); then
+            echo ::notice title=Workflow successfully disabled::This workflow is designed to only run once — therefore this run disabled the workflow defined by \'$WORKFLOW_FILE\'.
+          else
+            echo "::warning title=Couldn't disable the workflow::This shouldn't have happened — something is wrong!"
+            gh api -X POST /repos/{owner}/{repo}/actions/runs/${{ github.run_id }}/cancel
+            exit 1
+          fi
+      
