@@ -5,15 +5,14 @@ class Hand:
    def __init__(self, name):
        self.name = name
 
-   def play(self):
+   def play(self, opponent_hand):
+       opponent = opponent_hand.name
        # Define the winning logic
        outcomes = {
            "paper": ["rock"],
            "scissors": ["paper"],
            "rock": ["scissors"]
        }
-       # Determine the opponent's hand
-       opponent = random.choice(["paper", "scissors", "rock"])
        # Check if the hand wins
        if opponent in outcomes[self.name]:
            return f"{self.name} wins against {opponent}!"
@@ -27,11 +26,12 @@ if __name__ == "__main__":
    parser.add_argument("--hand", type=str, choices=["paper", "scissors", "rock"], help="Your hand ('paper', 'scissors', or 'rock')")
 
    args = parser.parse_args()
+   player_hand = Hand(args.hand)
 
-   # Choose a random hand for the script
-   script_hand = Hand(random.choice(["paper", "scissors", "rock"]))
+   # Choose a random hand for the opponent
+   opponent_hand = Hand(random.choice(["paper", "scissors", "rock"]))
 
-   print(f"You chose: {args.hand}")
-   print(f"The script chose: {script_hand.name}")
-   print(script_hand.play())
+   print(f"You chose: {player_hand.name}")
+   print(f"The script chose: {opponent_hand.name}")
+   print(player_hand.play(opponent_hand))
    
