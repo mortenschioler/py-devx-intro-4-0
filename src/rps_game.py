@@ -1,22 +1,6 @@
+from src.modules.hand import Hand
 import argparse
 import random
-
-class Hand:
-   def __init__(self, name):
-       self.name = name
-
-   def play(self, opponent):
-       outcomes = {
-           "paper": ["rock"],
-           "scissors": ["paper"],
-           "rock": ["scissors"]
-       }
-       if opponent in outcomes[self.name]:
-           return f"{self.name} wins against {opponent}!"
-       elif self.name == opponent:
-           return f"It's a tie Both {self.name} and {opponent} played."
-       else:
-           return f"{opponent} wins against {self.name}."
 
 def choose_random_hand():
    return Hand(random.choice(["paper", "scissors", "rock"]))
@@ -31,4 +15,3 @@ if __name__ == "__main__":
    print(f"You chose: {args.hand}")
    print(f"The script chose: {script_hand.name}")
    print(script_hand.play(args.hand))
-   
