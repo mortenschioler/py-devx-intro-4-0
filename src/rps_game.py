@@ -15,11 +15,11 @@ class Hand:
        }
        # Check if the hand wins
        if opponent in outcomes[self.name]:
-           return f"{self.name} wins against {opponent}!"
+           return f"You win!"
        elif self.name == opponent:
-           return f"It's a tie Both {self.name} and {opponent} played."
+           return f"It's a tie."
        else:
-           return f"{opponent} wins against {self.name}."
+           return f"You lose."
 
 if __name__ == "__main__":
    parser = argparse.ArgumentParser(description="Play a game of Rock, Paper, Scissors.")
