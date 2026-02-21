@@ -23,7 +23,7 @@ class Hand:
 
 if __name__ == "__main__":
    parser = argparse.ArgumentParser(description="Play a game of Rock, Paper, Scissors.")
-   parser.add_argument("--hand", type=str, choices=["paper", "scissors", "rock"], help="Your hand ('paper', 'scissors', or 'rock')")
+   parser.add_argument("--hand", type=str, choices=["paper", "scissors", "rock"], required=True, help="Your hand ('paper', 'scissors', or 'rock')")
 
    args = parser.parse_args()
    player_hand = Hand(args.hand)
