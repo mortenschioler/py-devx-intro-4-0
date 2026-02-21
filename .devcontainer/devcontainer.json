@@ -15,9 +15,7 @@
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
-
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "uname -a",
+    "postCreateCommand": "$(git rev-parse --show-toplevel)/.devcontainer/postcreate.sh",
 
 	// Configure tool-specific properties.
 	// "customizations": {},
