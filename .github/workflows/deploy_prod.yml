@@ -1,0 +1,17 @@
+#👉 When a commit on main it tagged with a SemVer tag it triggers a GitHub workflow that will:
+#Deploy to prod environment
+#Run an automated smoke test
+name: Deploy prod
+on:
+  push:
+    tags: ['v*.*.*']
+jobs:
+  deploy:
+    steps:
+      - name: Deploy to prod
+        run: echo "Deploying to Production... Done (mock)"
+  smoke_test:
+     needs: deploy
+     steps:
+      - name: Run Smoke Tests against Production
+        run: echo Run Smoke Tests against Production (mock)

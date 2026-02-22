@@ -1,0 +1,18 @@
+#👉 When a new commit is added to main it triggers a GitHub workflow that will:
+#Deploy to stage environment
+#Run an automated functional test
+
+name: Deploy staging
+on:
+  push:
+    branches: ['main']
+jobs:
+  deploy:
+    steps:
+      - name: Deploy to staging
+        run: echo "Deploying to staging... Done (mock)"
+  func_test:
+     needs: deploy
+     steps:
+      - name: Run functional tests against Staging
+        run: echo Run functional tests against Staging (mock)
