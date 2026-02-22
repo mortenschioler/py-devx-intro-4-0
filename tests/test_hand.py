@@ -1,5 +1,5 @@
 import unittest
-from src.rps_game import Hand
+from rps_game import Hand
 
 class TestHand(unittest.TestCase):
 
