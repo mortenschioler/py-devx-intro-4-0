@@ -82,3 +82,10 @@ At any time, if you need help, you have options:
 2. Chat me up on LinkedIn (also) [@lakruzz](https://www.linkedin.com/in/lakruzz/).
 3. Join the [public discussions in "The Tech Collective - Case Library"](https://github.com/orgs/ttc-cases/discussions/categories/-tech-that-chat)
 
+## Technical documentation
+
+To install the gitops tooling described in #21:
+
+```sh
+gh extension install mortenschioler/gh-gitops
+```
