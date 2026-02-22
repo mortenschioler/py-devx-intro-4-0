@@ -1,6 +1,12 @@
 import unittest
-import pytest
+import pytest  # pyright: ignore[reportMissingImports]
+import rps_game
 from rps_game import Hand
+import sys
+from unittest.mock import patch
+from contextlib import redirect_stdout
+import io
+import random
 
 
 class TestHand(unittest.TestCase):
@@ -30,6 +36,25 @@ class TestHand(unittest.TestCase):
     def test_tie(self):
         outcome = self.rock.play("rock")
         self.assertEqual(outcome, "It's a tie Both rock and rock played.")
+
+    @pytest.mark.unit
+    def test_scissors_beat_paper(self):
+        cli_args = ["", "--hand", "scissors"]
+        opponent_hand = "paper"
+        # this file will capture stdout
+        f = io.StringIO()
+        with redirect_stdout(f):
+            # FIXME big implementation detail leaks here, high-maintenance, but also high-value
+            # stub cli args
+            with patch.object(sys, 'argv', cli_args):
+                # stub random choice
+                with patch.object(random, 'choice', lambda _: opponent_hand):
+                    rps_game.main()
+        outcome = f.getvalue()
+        self.assertEqual(
+            outcome,
+            'You chose: scissors\nThe script chose: paper\nscissors wins against paper!\n'
+        )
 
 
 if __name__ == '__main__':
