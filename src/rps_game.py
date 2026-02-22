@@ -1,4 +1,4 @@
-from src.modules.hand import Hand
+from modules.hand import Hand
 import argparse
 import random
 
