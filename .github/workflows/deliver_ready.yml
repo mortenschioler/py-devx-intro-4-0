@@ -1,0 +1,28 @@
+#👉 When a development on a branch is done it's marked with a READY tag
+# which triggers a GitHub workflow that will:
+#    rebase to main - if new commits has arrived.
+#    Run a unit test
+#    Deliver to main only if unit test is successful
+name: CI
+on:
+  push:
+    tags: ['READY']
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # see https://github.com/actions/checkout/issues/372
+      - name: "Rebase to main" #fails if there are merge conflicts
+        run: git fetch && git rebase origin/main
+      # Set up tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10.12'
+      - run: pip install --user pipenv==2026.0.3
+      - run: pipenv sync --dev
+      - name: Run unit tests
+        run: pipenv run python -m pytest tests -m unit
+      - name: Deliver # NOTE: This does not work for workflow changes for security reasons
+        run: git branch -f main && git push origin main
