@@ -8,11 +8,13 @@ on:
     branches: ['main']
 jobs:
   deploy:
+    runs-on: ubuntu-slim
     steps:
       - name: Deploy to staging
         run: echo "Deploying to staging... Done (mock)"
   func_test:
-     needs: deploy
-     steps:
-      - name: Run functional tests against Staging
-        run: echo Run functional tests against Staging (mock)
+    runs-on: ubuntu-slim
+    needs: deploy
+    steps:
+     - name: Run functional tests agagitnst Staging
+       run: echo Run functional tests against Staging (mock)

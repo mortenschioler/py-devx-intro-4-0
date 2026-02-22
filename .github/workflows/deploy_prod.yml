@@ -7,11 +7,13 @@ on:
     tags: ['v*.*.*']
 jobs:
   deploy:
+    runs-on: ubuntu-slim
     steps:
       - name: Deploy to prod
         run: echo "Deploying to Production... Done (mock)"
   smoke_test:
-     needs: deploy
-     steps:
+    runs-on: ubuntu-slim
+    needs: deploy
+    steps:
       - name: Run Smoke Tests against Production
         run: echo Run Smoke Tests against Production (mock)

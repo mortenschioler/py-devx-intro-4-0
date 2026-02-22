@@ -3,7 +3,7 @@
 #    rebase to main - if new commits has arrived.
 #    Run a unit test
 #    Deliver to main only if unit test is successful
-name: CI
+name: Deliver
 on:
   push:
     tags: ['READY']
