@@ -17,4 +17,4 @@ jobs:
     needs: deploy
     steps:
      - name: Run functional tests agagitnst Staging
-       run: echo Run functional tests against Staging (mock)
+       run: echo 'Run functional tests against Staging (mock)'

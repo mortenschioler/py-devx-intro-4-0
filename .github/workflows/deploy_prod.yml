@@ -16,4 +16,4 @@ jobs:
     needs: deploy
     steps:
       - name: Run Smoke Tests against Production
-        run: echo Run Smoke Tests against Production (mock)
+        run: echo 'Run Smoke Tests against Production (mock)'
